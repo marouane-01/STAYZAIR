@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Prevent indexing of build artefacts and API-like search params
+Disallow: /assets/
+
+Sitemap: https://www.stayzair.ma/sitemap.xml

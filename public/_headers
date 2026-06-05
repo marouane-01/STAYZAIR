@@ -1,0 +1,47 @@
+# ── Netlify edge headers for STAYZAIR ─────────────────────────────────────────
+# This file is copied verbatim into dist/ by Vite and read by Netlify's CDN.
+# Update the CSP if you add new third-party origins.
+
+/*
+  # Prevent the page being embedded in iframes on other domains (clickjacking)
+  X-Frame-Options: DENY
+
+  # Stop browsers from MIME-sniffing the declared content-type
+  X-Content-Type-Options: nosniff
+
+  # Control Referer header on cross-origin requests
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # Restrict browser APIs that pages may request
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+
+  # Enforce HTTPS for 2 years; include subdomains; eligible for browser preload list
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+  # Isolate browsing context — mitigates Spectre-class side-channel attacks
+  Cross-Origin-Opener-Policy: same-origin
+
+  # Content Security Policy
+  # default-src: deny everything not explicitly allowed
+  # script-src:  only self (Vite builds emit <script type=module src=...>, no inline JS)
+  # style-src:   unsafe-inline required — Framer Motion sets animation via element.style
+  # img-src:     self + Unsplash (hero/property images) + OSM tiles (Leaflet map)
+  #              data: for SVG avatar fallbacks, blob: for canvas/object-URL scenarios
+  # font-src:    self only (no Google Fonts CDN used)
+  # connect-src: self only (no external API calls)
+  # worker-src:  blob: for Leaflet tile worker
+  # frame-src / frame-ancestors: deny embedding entirely
+  # object-src:  block Flash / legacy plugin content
+  # upgrade-insecure-requests: rewrite http:// sub-resource requests to https://
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.unsplash.com https://*.tile.openstreetmap.org; font-src 'self'; connect-src 'self'; worker-src blob:; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests;
+
+# Long-term immutable cache for hashed Vite build assets
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Sitemap and robots.txt — always fresh, no caching
+/sitemap.xml
+  Cache-Control: no-cache
+
+/robots.txt
+  Cache-Control: no-cache

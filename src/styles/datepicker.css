@@ -1,0 +1,76 @@
+.react-datepicker {
+  font-family: inherit;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  background-color: white;
+  overflow: hidden;
+}
+
+.react-datepicker__header {
+  background-color: white;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding-top: 1rem;
+}
+
+.react-datepicker__current-month {
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.react-datepicker__day-name {
+  color: #64748b;
+  font-weight: 500;
+  width: 2rem;
+  margin: 0.2rem;
+}
+
+.react-datepicker__day {
+  color: #1e293b;
+  width: 2rem;
+  height: 2rem;
+  line-height: 2rem;
+  margin: 0.2rem;
+  border-radius: 9999px;
+  transition: all 0.2s;
+}
+
+.react-datepicker__day:hover {
+  background-color: rgba(56, 189, 248, 0.1);
+  color: rgb(56, 189, 248);
+}
+
+.react-datepicker__day--selected {
+  background-color: rgb(56, 189, 248) !important;
+  color: white !important;
+}
+
+.react-datepicker__day--keyboard-selected {
+  background-color: rgba(56, 189, 248, 0.2);
+  color: rgb(56, 189, 248);
+}
+
+.react-datepicker__day--disabled {
+  color: #cbd5e1;
+}
+
+.react-datepicker__navigation {
+  top: 1rem;
+}
+
+.react-datepicker__navigation-icon::before {
+  border-color: #64748b;
+  border-width: 2px 2px 0 0;
+  height: 8px;
+  width: 8px;
+}
+
+.react-datepicker-popper {
+  z-index: 20;
+}
+
+.react-datepicker__triangle {
+  display: none;
+} 

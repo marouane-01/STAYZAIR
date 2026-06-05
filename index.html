@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- CSP meta fallback (frame-ancestors / upgrade-insecure-requests are
+         ignored here per spec — set those via server headers only) -->
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.unsplash.com https://*.tile.openstreetmap.org; font-src 'self'; connect-src 'self'; worker-src blob:; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+    <meta name="description" content="STAYZAIR - Trouvez votre hébergement idéal au Maroc. Studios, appartements et villas à Casablanca et dans tout le Maroc." />
+    <meta name="theme-color" content="#10b981" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Critical resource hints -->
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+    <!-- Preload the above-the-fold hero image so it fetches before React hydrates -->
+    <link rel="preload" as="image"
+          href="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+          fetchpriority="high" />
+    <!-- Open Graph -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:locale"      content="fr_MA" />
+    <meta property="og:site_name"   content="STAYZAIR" />
+    <meta property="og:title"       content="STAYZAIR - Trouvez votre séjour idéal au Maroc" />
+    <meta property="og:description" content="Studios, appartements et villas à Casablanca et dans tout le Maroc. Réservez facilement votre hébergement idéal." />
+    <meta property="og:image"       content="/favicon.svg" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card"        content="summary" />
+    <meta name="twitter:title"       content="STAYZAIR - Trouvez votre séjour idéal au Maroc" />
+    <meta name="twitter:description" content="Studios, appartements et villas à Casablanca et dans tout le Maroc." />
+    <meta name="twitter:image"       content="/favicon.svg" />
+    <title>STAYZAIR - Trouvez votre séjour idéal au Maroc</title>
+
+    <!-- Static structured data: Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://www.stayzair.ma/#organization",
+      "name": "STAYZAIR",
+      "url": "https://www.stayzair.ma",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.stayzair.ma/favicon.svg",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://www.facebook.com/stayzair",
+        "https://www.instagram.com/stayzair"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "availableLanguage": ["French", "Arabic", "English"]
+      }
+    }
+    </script>
+
+    <!-- Static structured data: LocalBusiness -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "@id": "https://www.stayzair.ma/#localbusiness",
+      "name": "STAYZAIR",
+      "description": "Plateforme de location d'hébergements au Maroc — studios, appartements et villas.",
+      "url": "https://www.stayzair.ma",
+      "logo": "https://www.stayzair.ma/favicon.svg",
+      "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Casablanca",
+        "addressRegion": "Grand Casablanca-Settat",
+        "addressCountry": "MA"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.5731,
+        "longitude": -7.5898
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"
+        ],
+        "opens": "00:00",
+        "closes": "23:59"
+      },
+      "priceRange": "$$",
+      "currenciesAccepted": "MAD",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Morocco"
+      },
+      "parentOrganization": { "@id": "https://www.stayzair.ma/#organization" }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html> 
